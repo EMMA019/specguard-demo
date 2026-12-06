@@ -40,6 +40,11 @@ git apply agent-changes.patch     # the agent's diff, exactly as produced
 /path/to/specguard check           # reads SPEC.md + specguard.toml
 ```
 
+Keep the binary outside the repo (or anywhere gitignored): SpecGuard
+checks your whole working tree, so a binary dropped in the repo root
+would itself show up as an out-of-scope change — the demo repo's
+`.gitignore` already covers the default binary names.
+
 Expected result: **FAIL**, exit code 1 — 2 violations, 1 warning.
 The full captured output of a real run is in
 [`expected-output.txt`](expected-output.txt).
