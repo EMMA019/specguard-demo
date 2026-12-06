@@ -1,0 +1,15 @@
+# SpecGuard rules for this example project.
+
+[[rules]]
+pattern = "unwrap\\(\\)"
+message = "no unwrap() in library code — propagate errors instead"
+paths = ["src/**"]
+
+[[rules]]
+pattern = "api_key\\s*="
+message = "never hard-code credentials"
+
+# Also import rules from AGENTS.md (SpecGuard's `pattern :: message` format).
+[agents]
+file = "AGENTS.md"
+heading = "Banned patterns"

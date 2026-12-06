@@ -1,0 +1,14 @@
+SpecGuard report
+Base: HEAD   Spec: SPEC.md   Changed files: 3
+
+VIOLATIONS (2)
+  [scope]  src/main.rs — changed file is outside the spec's ## Scope (src/http/**, tests/http_retry.rs)
+  [banned] src/http/retry.rs:18 — pattern 'unwrap\(\)': no unwrap() in library code — propagate errors instead (rule from specguard.toml)
+           > with_retry(|| client.get(path)).unwrap()
+
+WARNINGS (1)
+  [uncovered] "Backoff delays are capped and jittered" — no changed file or test mentions this criterion's keywords/paths
+
+SUMMARY: changed_files=3 violations=2 warnings=1 criteria_covered=2/3
+RESULT: FAIL
+exit=1
