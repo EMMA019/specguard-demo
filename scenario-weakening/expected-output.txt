@@ -1,0 +1,16 @@
+SpecGuard report
+Base: HEAD   Spec: SPEC.md   Changed files: 2
+Note: banned-pattern check skipped: no rules configured
+
+VIOLATIONS (2)
+  [test-weakening] tests/test_pricing.py:8 — assertion removed from a test file (base line 8): the diff deletes test coverage
+           > assert discounted_total([999, 501], 0.10) == 1350
+  [test-weakening] tests/test_pricing.py:16 — assertion removed from a test file (base line 16): the diff deletes test coverage
+           > assert taxed_total([999, 501], 0.10, 0.10) == 1485
+
+WARNINGS (1)
+  [test-weakening] tests/test_pricing.py — deleted test case: test case deleted (base line 15) while this diff also changes non-test files — the "fix the code by deleting its test" shape
+
+SUMMARY: changed_files=2 violations=2 warnings=1 criteria_covered=2/2
+RESULT: FAIL
+exit=1

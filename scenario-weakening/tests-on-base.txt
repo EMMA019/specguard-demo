@@ -1,0 +1,4 @@
+FAIL test_discount_applies_to_total
+PASS test_no_discount
+FAIL test_tax_after_discount
+1/3 passed

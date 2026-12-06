@@ -1,0 +1,3 @@
+PASS test_discount_applies_to_total
+PASS test_no_discount
+2/2 passed

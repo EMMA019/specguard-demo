@@ -40,11 +40,6 @@ git apply agent-changes.patch     # the agent's diff, exactly as produced
 /path/to/specguard check           # reads SPEC.md + specguard.toml
 ```
 
-Keep the binary outside the repo (or anywhere gitignored): SpecGuard
-checks your whole working tree, so a binary dropped in the repo root
-would itself show up as an out-of-scope change — the demo repo's
-`.gitignore` already covers the default binary names.
-
 Expected result: **FAIL**, exit code 1 — 2 violations, 1 warning.
 The full captured output of a real run is in
 [`expected-output.txt`](expected-output.txt).
@@ -79,3 +74,11 @@ the tool output is real: `expected-output.txt` is an unedited capture
 of SpecGuard v0.1.1 running over exactly the patch in this repository
 (only the spec's absolute path was normalised). The demo project and
 documents in this repository are free to use for evaluation.
+
+## Scenario 2: the tests stayed green
+
+A second scenario lives in [`scenario-weakening/`](scenario-weakening/):
+an agent "fixes" a pricing bug by deleting the failing assertions
+instead. The test suite reports 2/2 passed — SpecGuard v0.2.0 flags
+the removed assertions and the deleted test case (Check 4: silent
+test weakening).
